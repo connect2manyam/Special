@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HAPPY ROSE DAY LOVE 🌹</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #2b0a14, #0f0206);
+    overflow: hidden;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+
+  h1 {
+    position: fixed;
+    top: 22px;
+    width: 100%;
+    text-align: center;
+    color: #f7c6d0;
+    font-weight: normal;
+    letter-spacing: 2px;
+    font-size: 1.6rem;
+    z-index: 4;
+  }
+
+  .subtitle {
+    position: fixed;
+    bottom: 24px;
+    width: 100%;
+    text-align: center;
+    color: #f2b6c3;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    z-index: 4;
+  }
+
+  .rose {
+    position: absolute;
+    top: -10%;
+    cursor: pointer;
+    animation: fall linear infinite;
+    z-index: 2;
+  }
+
+  .rose img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(255,182,193,0.7));
+    transition: transform 0.3s ease;
+  }
+
+  .rose img:hover {
+    transform: scale(1.2);
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(180deg);
+    }
+  }
+
+  .message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff0f3;
+    font-size: 2.3rem;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    max-width: 80%;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .message.show {
+    opacity: 1;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>HAPPY ROSE DAY LOVE</h1>
+<div class="message" id="messageBox"></div>
+<div class="subtitle">Click a flower to know something special!</div>
+
+<script>
+  const messages = [
+    "I’m proud of who you are.",
+    "You always make me feel safe.",
+    "You inspire me to be better.",
+    "I admire you the most",
+    "You have the purest heart.",
+    "I’m proud to call you mine.",
+    "You matter to me more than you know.",
+    "I feel lucky to love you.",
+    "You’re stronger than you think.",
+    "You matter to me. A lot.",
+    "I trust you.",
+    "You’re enough. Always.",
+    "You have such a gentle heart.",
+    "You’re really special to me.",
+    "I’m glad it’s you.",
+    "Loving you feels easy.",
+    "I fall for you a little more every day.",
+    "My heart chose you.",
+    "You’re my comfort.",
+    "I choose you, again and again.",
+    "This flower is me kissing you gently MUAH",
+    "I LOVE YOU, MY WHOLE HEART!"
+  ];
+
+  let currentIndex = 0;
+  let canClick = true;
+  let finalShowerDone = false;
+
+  function createRose() {
+    if (!canClick) return;
+
+    const rose = document.createElement("div");
+    rose.classList.add("rose");
+    rose.style.left = Math.random() * 80 + 10 + "vw";
+    rose.style.animationDuration = (8 + Math.random() * 4) + "s";
+
+    const img = document.createElement("img");
+    img.src = "flower1.png";  // make sure your PNG is in same folder
+    rose.appendChild(img);
+
+    rose.onclick = () => {
+      if (!canClick) return;
+      canClick = false;
+
+      const box = document.getElementById("messageBox");
+      box.innerText = messages[currentIndex];
+      box.classList.add("show");
+
+      setTimeout(() => {
+        box.classList.remove("show");
+        canClick = true;
+
+        currentIndex++;
+        if (currentIndex >= messages.length && !finalShowerDone) {
+          finalShowerDone = true;
+          finalRoseShower();
+        }
+
+      }, 3000);
+
+      rose.remove();
+    };
+
+    document.body.appendChild(rose);
+
+    setTimeout(() => rose.remove(), 12000);
+  }
+
+  function finalRoseShower() {
+    for (let i = 0; i < 50; i++) {
+      const rose = document.createElement("div");
+      rose.classList.add("rose");
+      rose.style.left = Math.random() * 80 + 10 + "vw";
+      rose.style.animationDuration = (6 + Math.random() * 4) + "s";
+
+      const img = document.createElement("img");
+      img.src = "flower1.png";
+      rose.appendChild(img);
+
+      document.body.appendChild(rose);
+      setTimeout(() => rose.remove(), 15000);
+    }
+  }
+
+  setInterval(() => {
+    if (!finalShowerDone) {
+      // create multiple flowers for more abundance
+      createRose();
+      createRose();
+      if (Math.random() > 0.5) createRose();
+    }
+  }, 900);
+</script>
+
+</body>
+</html>
